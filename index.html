@@ -227,13 +227,20 @@
       <p class="mt-2 text-gray-400">We reply within 24 hours. Your details are safe.</p>
 
       <form id="contactForm" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
-        <input type="text" name="name" placeholder="Your name" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand-500" />
-        <input type="email" name="email" placeholder="Email address" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand-500" />
-        <input type="text" name="company" placeholder="Company (optional)" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand-500 sm:col-span-2" />
-        <textarea name="message" placeholder="Tell us about your project" rows="5" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand-500 sm:col-span-2"></textarea>
-        <button type="submit" class="rounded-xl bg-brand-500 hover:bg-brand-600 px-6 py-3 font-medium text-white shadow-glow sm:col-span-2">Send message</button>
-        <p id="formStatus" class="text-sm text-gray-400 sm:col-span-2"></p>
-      </form>
+        <form action="https://api.web3forms.com/submit" method="POST" class="mt-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+  <input type="hidden" name="access_key" value="2ed05ae8-f09c-4f12-9be4-93e8c0a30dda" />
+  <input type="hidden" name="subject" value="New inquiry — DoubleV Labs Contact Form" />
+  <input type="hidden" name="redirect" value="https://doublev-labs-site.vercel.app/?submitted=true" />
+  <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
+
+  <input type="text" name="name" placeholder="Your name" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand-500" />
+  <input type="email" name="email" placeholder="Email address" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand-500" />
+  <input type="text" name="company" placeholder="Company (optional)" class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand-500 sm:col-span-2" />
+  <textarea name="message" placeholder="Tell us about your project" rows="5" required class="w-full rounded-xl bg-white/5 border border-white/10 px-4 py-3 placeholder-gray-400 outline-none focus:ring-2 focus:ring-brand-500 sm:col-span-2"></textarea>
+  <button type="submit" class="rounded-xl bg-brand-500 hover:bg-brand-600 px-6 py-3 font-medium text-white shadow-glow sm:col-span-2">Send message</button>
+</form>
+<p id="formStatus" class="text-sm text-gray-400 sm:col-span-2"></p>
+</form>
 
       <p class="mt-6 text-xs text-gray-500">By submitting, you agree to our privacy policy.</p>
     </div>
@@ -260,17 +267,12 @@
     // Year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // Contact form demo handler (no backend yet)
-    const form = document.getElementById('contactForm');
-    const statusEl = document.getElementById('formStatus');
-    form.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      statusEl.textContent = 'Sending...';
-      // In production, replace with your backend or a service like Web3Forms/Formspree
-      await new Promise(r => setTimeout(r, 800));
-      statusEl.textContent = 'Thanks! We\'ll be in touch within 24 hours.';
-      form.reset();
-    });
+   // Show success if redirected with ?submitted=true
+const statusEl = document.getElementById('formStatus');
+if (statusEl && new URLSearchParams(window.location.search).get('submitted') === 'true') {
+  statusEl.textContent = "Thanks! We'll be in touch within 24 hours.";
+}
+
   </script>
 </body>
 </html>
